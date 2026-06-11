@@ -1,0 +1,594 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>医案通 - 用户故事演示</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+    background: #0a1628;
+    color: #e8eaf0;
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+
+  /* ===== Hero Section ===== */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 60px 24px;
+    background: linear-gradient(160deg, #0a1628 0%, #132744 40%, #1a3a5c 70%, #0d2137 100%);
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: radial-gradient(ellipse at 30% 20%, rgba(64, 169, 255, 0.08) 0%, transparent 50%),
+                radial-gradient(ellipse at 70% 80%, rgba(99, 179, 237, 0.06) 0%, transparent 50%);
+    animation: heroFloat 20s ease-in-out infinite;
+  }
+  @keyframes heroFloat {
+    0%, 100% { transform: translate(0, 0); }
+    50% { transform: translate(-3%, 2%); }
+  }
+
+  .hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 20px;
+    background: rgba(64, 169, 255, 0.12);
+    border: 1px solid rgba(64, 169, 255, 0.25);
+    border-radius: 50px;
+    font-size: 14px;
+    color: #63b3ed;
+    margin-bottom: 32px;
+    position: relative;
+    z-index: 1;
+  }
+  .hero-badge::before {
+    content: '';
+    width: 8px; height: 8px;
+    background: #40a9ff;
+    border-radius: 50%;
+    animation: pulse 2s ease-in-out infinite;
+  }
+  @keyframes pulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.4; transform: scale(1.5); }
+  }
+
+  .hero h1 {
+    font-size: clamp(32px, 7vw, 56px);
+    font-weight: 800;
+    letter-spacing: -1px;
+    line-height: 1.15;
+    margin-bottom: 20px;
+    position: relative;
+    z-index: 1;
+  }
+  .hero h1 .highlight {
+    background: linear-gradient(135deg, #40a9ff 0%, #36cfc9 50%, #95de64 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .hero p {
+    font-size: clamp(16px, 3vw, 20px);
+    color: #94a3b8;
+    max-width: 520px;
+    margin-bottom: 12px;
+    position: relative;
+    z-index: 1;
+  }
+  .hero .subtitle {
+    font-size: 15px;
+    color: #64748b;
+    max-width: 480px;
+  }
+
+  .scroll-hint {
+    margin-top: 48px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    color: #475569;
+    font-size: 13px;
+    position: relative;
+    z-index: 1;
+    animation: bounce 2s ease-in-out infinite;
+  }
+  .scroll-hint svg {
+    width: 24px; height: 24px;
+  }
+  @keyframes bounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(8px); }
+  }
+
+  /* ===== Scene Sections ===== */
+  .scene {
+    min-height: 100vh;
+    padding: 80px 24px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    position: relative;
+  }
+  .scene:nth-child(odd) { background: #0f1e33; }
+  .scene:nth-child(even) { background: #0a1628; }
+
+  .scene-number {
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: #40a9ff;
+    margin-bottom: 16px;
+    opacity: 0.7;
+  }
+
+  .scene-title {
+    font-size: clamp(22px, 5vw, 34px);
+    font-weight: 700;
+    text-align: center;
+    margin-bottom: 12px;
+    max-width: 600px;
+  }
+  .scene-desc {
+    font-size: clamp(15px, 2.5vw, 17px);
+    color: #94a3b8;
+    text-align: center;
+    max-width: 520px;
+    margin-bottom: 40px;
+    line-height: 1.8;
+  }
+
+  .scene-image-wrap {
+    width: 100%;
+    max-width: 480px;
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 25px 80px rgba(0,0,0,0.5), 0 0 0 1px rgba(255,255,255,0.05);
+    transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .scene-image-wrap:hover {
+    transform: scale(1.02) translateY(-4px);
+  }
+  .scene-image-wrap img {
+    width: 100%;
+    height: auto;
+    display: block;
+  }
+
+  /* Scene-specific accents */
+  .scene-1 { background: linear-gradient(180deg, #0f1e33 0%, #142d4a 100%); }
+  .scene-2 { background: linear-gradient(180deg, #0d1f35 0%, #112840 100%); }
+  .scene-3 { background: linear-gradient(180deg, #0a1929 0%, #0f2744 100%); }
+  .scene-4 { background: linear-gradient(180deg, #0e1c2e 0%, #152a45 100%); }
+  .scene-5 { background: linear-gradient(180deg, #0f2038 0%, #16304f 100%); }
+
+  /* Dialogue / Thought bubbles */
+  .thought-bubble {
+    background: rgba(64, 169, 255, 0.08);
+    border: 1px solid rgba(64, 169, 255, 0.18);
+    border-radius: 16px;
+    padding: 20px 28px;
+    max-width: 420px;
+    margin: 28px auto 0;
+    font-style: italic;
+    color: #b4c7e0;
+    font-size: 15px;
+    position: relative;
+  }
+  .thought-bubble::before {
+    content: '"';
+    position: absolute;
+    top: -4px; left: 14px;
+    font-size: 40px;
+    color: rgba(64, 169, 255, 0.2);
+    font-family: Georgia, serif;
+  }
+
+  /* Key point tags under scenes */
+  .key-points {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    justify-content: center;
+    margin-top: 28px;
+    max-width: 500px;
+  }
+  .key-point {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 16px;
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 50px;
+    font-size: 13px;
+    color: #94a3b8;
+  }
+  .key-point .dot {
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+  .dot-blue { background: #40a9ff; }
+  .dot-green { background: #52c41a; }
+  .dot-orange { background: #faad14; }
+  .dot-cyan { background: #13c2c2; }
+  .dot-purple { background: #722ed1; }
+
+  /* ===== CTA Section ===== */
+  .cta {
+    padding: 100px 24px;
+    text-align: center;
+    background: linear-gradient(180deg, #0f2038 0%, #0a1628 60%, #061018 100%);
+    position: relative;
+  }
+  .cta::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 50%; transform: translateX(-50%);
+    width: 300px; height: 300px;
+    background: radial-gradient(circle, rgba(64, 169, 255, 0.1) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .cta h2 {
+    font-size: clamp(26px, 5vw, 38px);
+    font-weight: 800;
+    margin-bottom: 16px;
+    position: relative;
+    z-index: 1;
+  }
+  .cta p {
+    color: #64748b;
+    font-size: 16px;
+    max-width: 450px;
+    margin: 0 auto 36px;
+    position: relative;
+    z-index: 1;
+  }
+  .cta-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 16px 40px;
+    background: linear-gradient(135deg, #1677ff 0%, #096dd9 100%);
+    color: #fff;
+    font-size: 17px;
+    font-weight: 600;
+    border: none;
+    border-radius: 14px;
+    cursor: pointer;
+    box-shadow: 0 8px 30px rgba(22, 119, 255, 0.35);
+    position: relative;
+    z-index: 1;
+    text-decoration: none;
+    transition: all 0.3s ease;
+  }
+  .cta-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 40px rgba(22, 119, 255, 0.45);
+  }
+
+  /* Footer */
+  .footer {
+    text-align: center;
+    padding: 40px 24px;
+    color: #334155;
+    font-size: 13px;
+    border-top: 1px solid rgba(255,255,255,0.04);
+  }
+
+  /* Progress indicator */
+  .progress-bar {
+    position: fixed;
+    top: 0; left: 0;
+    height: 3px;
+    background: linear-gradient(90deg, #40a9ff, #36cfc9);
+    width: 0%;
+    z-index: 999;
+    transition: width 0.1s linear;
+  }
+
+  /* Scene nav dots */
+  .scene-nav {
+    position: fixed;
+    right: 20px;
+    top: 50%;
+    transform: translateY(-50%);
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    z-index: 99;
+  }
+  .nav-dot {
+    width: 10px; height: 10px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.15);
+    cursor: pointer;
+    transition: all 0.3s ease;
+    border: none;
+  }
+  .nav-dot.active {
+    background: #40a9ff;
+    box-shadow: 0 0 10px rgba(64, 169, 255, 0.5);
+    transform: scale(1.3);
+  }
+  .nav-dot:hover {
+    background: rgba(64, 169, 255, 0.5);
+  }
+
+  /* Fade-in animation */
+  .fade-in {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+  }
+  .fade-in.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  @media (max-width: 600px) {
+    .scene { padding: 60px 16px; }
+    .scene-image-wrap { border-radius: 16px; }
+    .scene-nav { display: none; }
+    .hero { padding: 48px 20px; }
+    .cta { padding: 72px 20px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Reading progress bar -->
+<div class="progress-bar" id="progressBar"></div>
+
+<!-- Navigation dots -->
+<nav class="scene-nav">
+  <button class="nav-dot active" data-scene="0" aria-label="封面"></button>
+  <button class="nav-dot" data-scene="1" aria-label="场景1"></button>
+  <button class="nav-dot" data-scene="2" aria-label="场景2"></button>
+  <button class="nav-dot" data-scene="3" aria-label="场景3"></button>
+  <button class="nav-dot" data-scene="4" aria-label="场景4"></button>
+  <button class="nav-dot" data-scene="5" aria-label="场景5"></button>
+</nav>
+
+<!-- ============ HERO / COVER ============ -->
+<section class="hero" id="cover">
+  <div class="hero-badge">产品概念演示 · 医案通</div>
+  <h1>拿到体检报告后<br><span class="highlight">我该找谁看？</span></h1>
+  <p>一个关于「焦虑 → 信息 → 行动」的真实故事</p>
+  <p class="subtitle">跟随小雅，看看她如何从迷茫到安心</p>
+  <div class="scroll-hint">
+    <span>向下滑动开始故事</span>
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 13l5 5 5-5M7 6l5 5 5-5"/></svg>
+  </div>
+</section>
+
+<!-- ============ SCENE 1 ============ -->
+<section class="scene scene-1" id="scene1">
+  <div class="fade-in">
+    <span class="scene-number">场景 1 / 5</span>
+    <h2 class="scene-title">体检结果出来了……心情突然沉下来</h2>
+    <p class="scene-desc">
+      周三下午，小雅在公司附近的体检中心做完年度检查。医生把报告递过来时，表情平静，但她的目光落在那行字上——<strong style="color:#f5a623">「甲状腺结节，TI-RADS 4a类」</strong>。
+      <br><br>
+      她不知道这是什么意思，但直觉告诉她：这不是好消息。
+    </p>
+  </div>
+  <div class="scene-image-wrap fade-in">
+    <img src="storyboard/分镜1_一位30岁左右的亚洲女性在医院体检中心_刚做完B超检_2026-06-10T14-29-49.png"
+         alt="场景1：小雅在医院拿到体检报告，神情担忧" loading="lazy">
+  </div>
+  <div class="thought-bubble fade-in">
+    「结节？4a类？是癌症吗？我要不要马上手术？该挂哪个科？」——那一刻，无数问题涌上心头。
+  </div>
+  <div class="key-points fade-in">
+    <span class="key-point"><span class="dot dot-red"></span>体检发现异常</span>
+    <span class="key-point"><span class="dot dot-orange"></span>信息空白引发恐慌</span>
+    <span class="key-point"><span class="dot dot-blue"></span>不知道下一步怎么办</span>
+  </div>
+</section>
+
+<!-- ============ SCENE 2 ============ -->
+<section class="scene scene-2" id="scene2">
+  <div class="fade-in">
+    <span class="scene-number">场景 2 / 5</span>
+    <h2 class="scene-title">打开「医案通」，输入诊断信息</h2>
+    <p class="scene-desc">
+      晚上回到家，小雅想起朋友推荐过一款小程序——<strong style="color:#40a9ff">「医案通」</strong>。它不给你诊断结论，而是帮你找到<strong>和你情况相似的真实患者</strong>，看看他们是怎么处理的。
+      <br><br>
+      她打开 APP，输入诊断名称、选择症状标签，点击「查找相似案例」。
+    </p>
+  </div>
+  <div class="scene-image-wrap fade-in">
+    <img src="storyboard/分镜2_同一位女性坐在家中沙发上_用手机操作一个医疗类APP_2026-06-10T14-29-47.png"
+         alt="场景2：小雅在家中使用手机APP上传诊断信息" loading="lazy">
+  </div>
+  <div class="thought-bubble fade-in">
+    「不用自己瞎猜严重程度了——让我看看别人遇到同样问题时做了什么选择。」
+  </div>
+  <div class="key-points fade-in">
+    <span class="key-point"><span class="dot dot-green"></span>输入诊断 + 症状标签</span>
+    <span class="key-point"><span class="dot dot-cyan"></span>一键查找相似案例</span>
+    <span class="key-point"><span class="dot dot-blue"></span>UGC真实患者经验</span>
+  </div>
+</section>
+
+<!-- ============ SCENE 3 ============ -->
+<section class="scene scene-3" id="scene3">
+  <div class="fade-in">
+    <span class="scene-number">场景 3 / 5</span>
+    <h2 class="scene-title">匹配到了！这些人和我很像</h2>
+    <p class="scene-desc">
+      屏幕上出现了 <strong style="color:#52c41a">5 位相似患者</strong>的卡片，按照和小雅情况的<strong>相似度从高到低排列</strong>：
+      <br>
+      🟢 <strong>95% 相似</strong> — 女性，34岁，TI-RADS 4a，结节 8mm × 6mm<br>
+      🟡 <strong>87% 相似</strong> — 女性，29岁，TI-RADS 4a，结节 10mm<br>
+      🟢 <strong>82% 相似</strong> — 女性，37岁，TI-RADS 4a，边界清晰...
+      <br><br>
+      每张卡片上还标明了关键指标的匹配状态：哪些相同、哪些有差异、最终结果如何。
+    </p>
+  </div>
+  <div class="scene-image-wrap fade-in">
+    <img src="storyboard/分镜3_手机APP界面特写_展示相似病例匹配结果列表_屏幕上_2026-06-10T14-29-46.png"
+         alt="场景3：APP显示按相似度排序的患者案例列表" loading="lazy">
+  </div>
+  <div class="thought-bubble fade-in">
+    「原来这么多人和我一样！最高相似度95%，她后来怎么样了？」
+  </div>
+  <div class="key-points fade-in">
+    <span class="key-point"><span class="dot dot-green"></span>相似度排序展示</span>
+    <span class="key-point"><span class="dot dot-orange"></span>绿/黄/红 三色标识差异</span>
+    <span class="key-point"><span class="dot dot-purple"></span>一眼看到就诊医生和结果</span>
+  </div>
+</section>
+
+<!-- ============ SCENE 4 ============ -->
+<section class="scene scene-4" id="scene4">
+  <div class="fade-in">
+    <span class="scene-number">场景 4 / 5</span>
+    <h2 class="scene-title">逐项对比：我和她的差别在哪里？</h2>
+    <p class="scene-desc">
+      小雅点开了 <strong style="color:#40a9ff">95% 相似</strong> 的那位患者的详情页。系统展示了<strong>逐项指标对比表</strong>：
+      <br><br>
+      🟢 TI-RADS 分级：都是 <strong>4a</strong><br>
+      🟢 结节大小：接近（她 8×6mm vs 我 7×5mm）<br>
+      🟡 边界特征：她「边界清」，我「欠清」（轻微差异）<br>
+      🔴 钙化情况：她无钙化，我「微钙化」（需注意）
+      <br><br>
+      综合相似度：<strong style="color:#52c41a;font-size:1.2em;">92%</strong>
+    </p>
+  </div>
+  <div class="scene-image-wrap fade-in">
+    <img src="storyboard/分镜4_手机APP界面的逐项对比详情页_屏幕上方是一个对比表_2026-06-10T14-29-46.png"
+         alt="场景4：逐项指标详细对比页面" loading="lazy">
+  </div>
+  <div class="thought-bubble fade-in">
+    「原来我的情况和这位姐姐高度相似！她最后做了穿刺是良性的，还推荐了协和的李明主任……」
+  </div>
+  <div class="key-points fade-in">
+    <span class="key-point"><span class="dot dot-green"></span>7项核心指标逐一对比</span>
+    <span class="key-point"><span class="dot dot-orange"></span>颜色编码一目了然</span>
+    <span class="key-point"><span class="dot dot-cyan"></span>综合相似度量化评分</span>
+  </div>
+</section>
+
+<!-- ============ SCENE 5 ============ -->
+<section class="scene scene-5" id="scene5">
+  <div class="fade-in">
+    <span class="scene-number">场景 5 / 5</span>
+    <h2 class="scene-title">找到方向了，明天去挂号！</h2>
+    <p class="scene-desc">
+      通过查看这位患者的完整<strong>就医时间线</strong>——从发现结节 → B超复查 → FNA 穿刺 → 良性结论 → 定期随访——小雅心里终于有了底。
+      <br><br>
+      她记下了对方推荐的医生：<strong style="color:#40a9ff">李明 主任医师 | 协和医院甲乳外科</strong>，直接在手机上预约了明天上午的号。
+      <br><br>
+      这一次，走进医院的她不再慌张。
+    </p>
+  </div>
+  <div class="scene-image-wrap fade-in">
+    <img src="storyboard/分镜5_同一位年轻女性站在医院门诊大厅的挂号窗口前或自助挂号_2026-06-10T14-29-47.png"
+         alt="场景5：小雅在医院挂号，神情自信从容" loading="lazy">
+  </div>
+  <div class="thought-bubble fade-in">
+    「有了真实案例做参考，我知道接下来该怎么走。不是盲目恐惧，而是有准备地去面对。」
+  </div>
+  <div class="key-points fade-in">
+    <span class="key-point"><span class="dot dot-green"></span>完整就医时间线参考</span>
+    <span class="key-point"><span class="dot dot-blue"></span>直接获取推荐医生信息</span>
+    <span class="key-point"><span class="dot dot-purple"></span>从焦虑到安心的转变</span>
+  </div>
+</section>
+
+<!-- ============ CTA ============ -->
+<section class="cta" id="ending">
+  <h2>让每一个拿到报告的人<br>都不再独自面对未知</h2>
+  <p>医案通 —— 用真实案例连接患者与经验，用数据相似度替代无谓猜测。</p>
+  <a class="cta-btn" href="#cover">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/><polyline points="10 17 15 12 10 7"/><line x1="15" y1="12" x2="3" y2="12"/>
+    </svg>
+    回到顶部重新观看
+  </a>
+</section>
+
+<footer class="footer">
+  医案通 · 产品概念演示 · 仅供内部交流使用
+</footer>
+
+<script>
+// === Scroll Progress Bar ===
+window.addEventListener('scroll', function() {
+  const winScroll = document.documentElement.scrollTop || document.body.scrollTop;
+  const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+  const scrolled = (winScroll / height) * 100;
+  document.getElementById('progressBar').style.width = scrolled + '%';
+});
+
+// === Intersection Observer for fade-in animations ===
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('visible');
+    }
+  });
+}, { threshold: 0.15, rootMargin: '0px 0px -60px 0px' });
+
+document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+// === Scene navigation dots ===
+const sections = ['cover','scene1','scene2','scene3','scene4','scene5'];
+const dots = document.querySelectorAll('.nav-dot');
+
+function updateNavDots() {
+  const scrollPos = window.scrollY + window.innerHeight / 2;
+  sections.forEach((id, i) => {
+    const el = document.getElementById(id);
+    if (el) {
+      const top = el.offsetTop;
+      const bottom = top + el.offsetHeight;
+      if (scrollPos >= top && scrollPos < bottom) {
+        dots.forEach(d => d.classList.remove('active'));
+        if (dots[i]) dots[i].classList.add('active');
+      }
+    }
+  });
+}
+
+window.addEventListener('scroll', updateNavDots);
+
+dots.forEach((dot, i) => {
+  dot.addEventListener('click', () => {
+    const target = document.getElementById(sections[i]);
+    if (target) target.scrollIntoView({ behavior: 'smooth' });
+  });
+});
+
+// === Smooth scroll for CTA button ===
+document.querySelector('.cta-btn')?.addEventListener('click', function(e) {
+  e.preventDefault();
+  document.getElementById('cover').scrollIntoView({ behavior: 'smooth' });
+});
+</script>
+
+</body>
+</html>
